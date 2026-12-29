@@ -50,7 +50,8 @@ Status: "behalten" = Empfehlung/Plan; "entfernen" = vom Nutzer gewünschtes Ziel
 | NOAA Weather / WX Alert / 1050-Hz-Wetterwarnung / US-Wetterpresets | entfernen | Deutschland-Profil; Menü, Hotkey, Hintergrund-Polling, FM-Rückkehr, Tests und Datenfelder gemeinsam prüfen |
 | US-spezifische GMRS/MURS/FRS-Presets und US-AUTO-Shift | prüfen | keine ungeeigneten Sendeprofile; regionales Empfangsprofil und bei Bedarf ausdrücklich zulässiges Senden separat planen; niemals Sendegrenzen entfernen |
 | Mehr als ein Theme / mehrere Ziffernvarianten | prüfen | ein festes dunkelblaues Design könnte Glyphen-/Tabellen sparen |
-| Automatisches CALL ID, VOX, DTMF-Sendepresets | prüfen | optionaler Umfang; keinesfalls automatische Aussendungen im RX-Profil |
+| VOX / VOX DELAY | entfernen | vom Nutzer am 29.12. ausdrücklich nicht benötigt; Menü, Zustandslogik, Timer, Hotkeys und Regressionstests prüfen, manuelle PTT und TX-Sperren unverändert lassen |
+| Automatisches CALL ID, DTMF-Sendepresets | prüfen | optionaler Umfang; keinesfalls automatische Aussendungen im RX-Profil |
 | Prioritätskanal / Gruppenverknüpfung / Last Heard / BELL | prüfen | zusätzliche Komfortfunktionen; Prioritätsabfragen können Empfang unterbrechen |
 | Taschenlampe: verschiedene Helligkeiten/Animationen | prüfen | einfache Lampe als mögliche Basisfunktion |
 | UKW-Rundfunk, Spektrum, Frequenzfinder | behalten | nützliche Empfangsfunktionen; Messaufwand getrennt bewerten |
@@ -105,6 +106,8 @@ Die folgenden Dateien wurden am Ausgangscommit vollständig gelesen und gegen di
 | `.github/workflows/release.yml` | `6242a2da5b08c44057c35a34b5911feb65c4254e` |
 
 ## Arbeitsprotokoll
+
+- [x] 29.12.2026: VOX und VOX DELAY auf Wunsch in die Streichliste aufgenommen; noch keine Codeänderung.
 
 - [x] 29.12.2026: Basis-Fork, Branch und vorhandene Menü-, Hardware-, Build- und Grafikdokumentation überprüft; Dev angelegt, erste Roadmap erstellt.
 - [x] Dokumentationspaket enthält ausschließlich diese neue Markdown-Datei. Keine Firmware-, Workflow-, Kalibrierungs- oder Speicherlayoutänderung.
