@@ -66,7 +66,7 @@ Status: "behalten" = Empfehlung/Plan; "entfernen" = vom Nutzer gewünschtes Ziel
 | PC LINK / CHIRP / Backup / Restore, Bluetooth-Programmierung | behalten | Datenkompatibilität, Kalibrierung und Rückweg haben Vorrang |
 | USB REMOTE | behalten | ausdrücklich gewünscht; hilfreich für automatisierte UI-Prüfung; vorhandene Sperre für Remote-PTT nicht aufheben |
 | TX-Grenzen, Kalibrierung, TX-Sperren, Timeout und Busy Lock | behalten | Sicherheitsfunktionen nicht zur Platzoptimierung opfern; RX-only zuerst |
-| Globaler TX ENABLE-Schalter | geplant | Standard OFF (alle Sendepfade gesperrt), ON nur für freigegebene und hardwareseitig geeignete Sendebereiche mit vorhandener Kalibrierung und Schutzgrenzen. RX-only-Testbuild unabhängig davon weiterhin ohne Sendefunktion. Kein Allband-TX-Unlock. |
+| TX-Profilumschaltung | prüfen | Nutzer korrigiert: OFF meint normales Sendefrequenzprofil, nicht vollständige TX-Sperre; ON sollte ein erweitertes Profil wählen. Keine Umsetzung freigegeben: nur nachgewiesen geeignete und berechtigte Sendebereiche mit Kalibrierung/Schutzgrenzen vorsehen. RX-only-Testbuild bleibt ohne Sendefunktion; kein pauschaler Allband-TX-Unlock. |
 
 Quelleninventar: [komplette Menüreferenz](manual/Menu.md), [Upstream-Funktionen](../README.md), `fw/main.c`, `fw/radio.c`, `fw/scan.c`, `fw/fm.c`, `fw/bk4819.c`. Keine Einsparzahlen ohne Build. Priorität nach tatsächlicher Flash-/XDATA-/Stack-Bilanz und Tests, nicht nur nach Anzahl gestrichener Menüpunkte.
 
@@ -111,6 +111,8 @@ Die folgenden Dateien wurden am Ausgangscommit vollständig gelesen und gegen di
 | `.github/workflows/release.yml` | `6242a2da5b08c44057c35a34b5911feb65c4254e` |
 
 ## Arbeitsprotokoll
+
+- [x] 29.12.2026: Missverständnis zum Schalter korrigiert: gewünschte Profilumschaltung statt globaler TX-Enable; als offen dokumentiert, keine Implementierung. TX-Schutz unverändert.
 
 - [x] 29.12.2026: Globalen TX-ENABLE-Schalter mit Standard OFF als Plan aufgenommen. ON ist keine Umgehung der vorhandenen Schutzgrenzen. Keine Firmwareänderung.
 
