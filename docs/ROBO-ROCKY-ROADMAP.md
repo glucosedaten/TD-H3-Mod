@@ -41,26 +41,30 @@ Der LCD-Controller hält das Bild selbst. Volles RGB565-Bild wäre 32.768 Byte, 
 
 ## R-03 – Funktionsinventar und Platzgewinn
 
-Status: "behalten" = Empfehlung/Plan; "entfernen" = vom Nutzer gewünschtes Ziel, noch nicht umgesetzt; "prüfen" = offen und nicht zur Entfernung freigegeben.
+Status: "behalten" = Empfehlung/Plan; "entfernen" = vom Nutzer gewünschtes Ziel, noch nicht umgesetzt; "vereinfachen" = bestätigtes reduziertes Funktionsziel; "prüfen" = offen und nicht zur Entfernung freigegeben.
 
 | Funktion | Ziel | Hinweis |
 |---|---|---|
 | Single-VFO, Bandwechsel VHF/UHF | behalten | Frequenz- und Kanalmodus auf einer aktiven Ansicht |
 | Slot B / Dual Watch / zweite Anzeige / zweite PTT-Route | entfernen | UI, Periodik und Seitentaste prüfen; kein blindes Löschen gespeicherter Slot-B-Daten oder Kanalstruktur |
 | NOAA Weather / WX Alert / 1050-Hz-Wetterwarnung / US-Wetterpresets | entfernen | Deutschland-Profil; Menü, Hotkey, Hintergrund-Polling, FM-Rückkehr, Tests und Datenfelder gemeinsam prüfen |
-| US-spezifische GMRS/MURS/FRS-Presets und US-AUTO-Shift | prüfen | keine ungeeigneten Sendeprofile; regionales Empfangsprofil und bei Bedarf ausdrücklich zulässiges Senden separat planen; niemals Sendegrenzen entfernen |
-| Mehr als ein Theme / mehrere Ziffernvarianten | prüfen | ein festes dunkelblaues Design könnte Glyphen-/Tabellen sparen |
+| US-spezifische GMRS/MURS/FRS-Presets und US-AUTO-Shift | entfernen | durch ein möglichst breit nutzbares All-Open-**Empfangsprofil** im nachgewiesenen Hardwarebereich ersetzen; keine Sendegrenzen oder Kalibrierungsprüfungen entfernen |
+| Zusätzliche Themes | entfernen | Upstream-Standard als einzige Basis behalten und später dunkelblau umgestalten |
+| Ziffern-/Schriftvarianten | vereinfachen | genau zwei gewünschte Ziffernstile: 7-Segment und Dot Art. Andere Frequenzstile nach Prüfung entfernen; notwendige Menütexte gut lesbar halten |
 | VOX / VOX DELAY | entfernen | vom Nutzer am 29.12. ausdrücklich nicht benötigt; Menü, Zustandslogik, Timer, Hotkeys und Regressionstests prüfen, manuelle PTT und TX-Sperren unverändert lassen |
-| Automatisches CALL ID, DTMF-Sendepresets | prüfen | optionaler Umfang; keinesfalls automatische Aussendungen im RX-Profil |
-| Prioritätskanal / Gruppenverknüpfung / Last Heard / BELL | prüfen | zusätzliche Komfortfunktionen; Prioritätsabfragen können Empfang unterbrechen |
-| Taschenlampe: verschiedene Helligkeiten/Animationen | prüfen | einfache Lampe als mögliche Basisfunktion |
+| Automatisches CALL ID (Morse-Aussendung) und DTMF-Sendepresets | entfernen | Nutzer bevorzugt Dekodieren und DTMF-Empfang; Standard-Empfangsfunktionen erhalten; manuelle DTMF-Sendefunktion ebenfalls als nicht benötigt prüfen |
+| Prioritätskanal und BELL | prüfen | Entscheidung noch offen; Empfehlung streichen (Prioritätsabfragen unterbrechen den Empfang; BELL ist nur eine lokale Rufbenachrichtigung) |
+| Mehrere Scan-Gruppen / Gruppenverknüpfung | entfernen | eine gemeinsame Scanliste für alle Kanäle; alle gespeicherten Kanäle erhalten; keine ungeprüfte EEPROM-Migration |
+| Last Heard | entfernen | Verlauf der letzten acht empfangenen Stationen nicht benötigt |
+| Taschenlampe: SOS/Stroboskop | entfernen | einfache Lampe behalten |
+| AUTO OFF | entfernen | automatisches Abschalten des Funkgeräts nicht benötigt; Display-Timeout, Dimmung und Batteriesparen erhalten |
 | UKW-Rundfunk, Spektrum, Frequenzfinder | behalten | nützliche Empfangsfunktionen; Messaufwand getrennt bewerten |
 | CTCSS, DCS N/I, DTMF RX; Tonfinder | behalten | Standard-Signalisierung; vorhandene Funktionen nicht neu erfinden |
-| Kanalverwaltung, Scan und Scan-Gruppen | behalten | stabile Kanal- und Frequenzsuche als Kernfunktion |
+| Kanalverwaltung, Ein-Gruppen-Scan, Frequenzscan | behalten | stabile Suche als Kernfunktion. Mehr als 199 Speicherkanäle sind ein Wunsch; EEPROM-Größe und Format/CHIRP/Rückwärtskompatibilität separat prüfen. Flash-Einsparungen erhöhen EEPROM-Kapazität nicht automatisch. |
 | FM/AM/USB-RX, Squelch, ATT, Bandbreite, Steps | behalten | vorhandenen Empfängerpfad erhalten; AM/USB-Kompatibilität auf Zielgerät prüfen |
 | Helligkeit, Akkustand, Energiesparen, Tastensperre | behalten | Bedienbarkeit und Stabilität |
 | PC LINK / CHIRP / Backup / Restore, Bluetooth-Programmierung | behalten | Datenkompatibilität, Kalibrierung und Rückweg haben Vorrang |
-| USB REMOTE | prüfen | hilfreich für automatisierte UI-Prüfung; vorhandene Sperre für Remote-PTT nicht aufheben |
+| USB REMOTE | behalten | ausdrücklich gewünscht; hilfreich für automatisierte UI-Prüfung; vorhandene Sperre für Remote-PTT nicht aufheben |
 | TX-Grenzen, Kalibrierung, TX-Sperren, Timeout und Busy Lock | behalten | Sicherheitsfunktionen nicht zur Platzoptimierung opfern; RX-only zuerst |
 
 Quelleninventar: [komplette Menüreferenz](manual/Menu.md), [Upstream-Funktionen](../README.md), `fw/main.c`, `fw/radio.c`, `fw/scan.c`, `fw/fm.c`, `fw/bk4819.c`. Keine Einsparzahlen ohne Build. Priorität nach tatsächlicher Flash-/XDATA-/Stack-Bilanz und Tests, nicht nur nach Anzahl gestrichener Menüpunkte.
@@ -106,6 +110,8 @@ Die folgenden Dateien wurden am Ausgangscommit vollständig gelesen und gegen di
 | `.github/workflows/release.yml` | `6242a2da5b08c44057c35a34b5911feb65c4254e` |
 
 ## Arbeitsprotokoll
+
+- [x] 29.12.2026: 54 Menüpunkte gemeinsam gesichtet. Nutzerentscheidungen zu Themes, zwei Ziffernstilen, breitem Empfangsprofil, CALL ID/DTMF-Senden, einheitlicher Scanliste, Last Heard, Taschenlampe, AUTO OFF, Bluetooth und USB REMOTE eingetragen. PRIORITY und BELL noch offen. Mehr Kanalspeicher als eigener Prüfpunkt notiert. Keine Codeänderung.
 
 - [x] 29.12.2026: VOX und VOX DELAY auf Wunsch in die Streichliste aufgenommen; noch keine Codeänderung.
 
