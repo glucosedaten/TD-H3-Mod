@@ -53,7 +53,7 @@ Status: "behalten" = Empfehlung/Plan; "entfernen" = vom Nutzer gewünschtes Ziel
 | Ziffern-/Schriftvarianten | vereinfachen | genau zwei gewünschte Ziffernstile: 7-Segment und Dot Art. Andere Frequenzstile nach Prüfung entfernen; notwendige Menütexte gut lesbar halten |
 | VOX / VOX DELAY | entfernen | vom Nutzer am 29.12. ausdrücklich nicht benötigt; Menü, Zustandslogik, Timer, Hotkeys und Regressionstests prüfen, manuelle PTT und TX-Sperren unverändert lassen |
 | Automatisches CALL ID (Morse-Aussendung) und DTMF-Sendepresets | entfernen | Nutzer bevorzugt Dekodieren und DTMF-Empfang; Standard-Empfangsfunktionen erhalten; manuelle DTMF-Sendefunktion ebenfalls als nicht benötigt prüfen |
-| Prioritätskanal und BELL | prüfen | Entscheidung noch offen; Empfehlung streichen (Prioritätsabfragen unterbrechen den Empfang; BELL ist nur eine lokale Rufbenachrichtigung) |
+| Prioritätskanal und BELL | entfernen | ausdrücklich bestätigt; keine periodische Prioritätsabfrage, keine lokale Rufbenachrichtigung. Normale Empfangs- und aktive Scan-Funktionen bewahren |
 | Mehrere Scan-Gruppen / Gruppenverknüpfung | entfernen | eine gemeinsame Scanliste für alle Kanäle; alle gespeicherten Kanäle erhalten; keine ungeprüfte EEPROM-Migration |
 | Last Heard | entfernen | Verlauf der letzten acht empfangenen Stationen nicht benötigt |
 | Taschenlampe: SOS/Stroboskop | entfernen | einfache Lampe behalten |
@@ -110,6 +110,8 @@ Die folgenden Dateien wurden am Ausgangscommit vollständig gelesen und gegen di
 | `.github/workflows/release.yml` | `6242a2da5b08c44057c35a34b5911feb65c4254e` |
 
 ## Arbeitsprotokoll
+
+- [x] 29.12.2026: PRIORITY und BELL als zusätzliche Streichfunktionen bestätigt; All-Open-Empfang bleibt vom abgesicherten TX-Profil getrennt. Nur Dokumentation.
 
 - [x] 29.12.2026: 54 Menüpunkte gemeinsam gesichtet. Nutzerentscheidungen zu Themes, zwei Ziffernstilen, breitem Empfangsprofil, CALL ID/DTMF-Senden, einheitlicher Scanliste, Last Heard, Taschenlampe, AUTO OFF, Bluetooth und USB REMOTE eingetragen. PRIORITY und BELL noch offen. Mehr Kanalspeicher als eigener Prüfpunkt notiert. Keine Codeänderung.
 
